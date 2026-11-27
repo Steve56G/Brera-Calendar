@@ -237,7 +237,9 @@
     "notificationsError": "Impossibile registrare le notifiche su questo dispositivo",
     "notificationsRetry": "Riprova",
     "version": "Versione %{version}",
-    "supportNote": "L'app è completamente gratuita e open source, ma se vuoi darmi più di una pacca sulla spalla puoi offrirmi qualcosa su questo link!"
+    "supportNote": "L'app è completamente gratuita e open source, ma se vuoi darmi più di una pacca sulla spalla puoi offrirmi qualcosa su questo link!",
+    "showQrCode": "Mostra QR code",
+    "qrCode": "QR code Brera"
   },
   "semesters": {
     "PRIMO": "primo",

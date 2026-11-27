@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Image, Linking, Modal, Platform, Pressable, StatusBar, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Image, Linking, Modal, Platform, Pressable, StatusBar, StyleSheet, Switch, Text, View, useWindowDimensions } from 'react-native';
 import Constants from 'expo-constants';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -87,11 +87,18 @@ export default function SettingsScreen({
   onRetryNotifications,
 }) {
   const { t } = useTranslation();
-  const [page, setPage] = useState('menu'); // 'menu' | 'general' | 'notifications' | 'about'
+  const [page, setPage] = useState('menu'); // 'menu' | 'general' | 'notifications' | 'about' | 'qr'
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  // Il QR è quadrato: usa un riquadro quadrato entro lo spazio realmente disponibile.
+  const qrImageSize = Math.max(1, Math.min(windowWidth - 32, windowHeight - TOP - 120));
 
   const prefs = notificationPrefs ?? { enabled: false, onlyCurrentSemester: false };
 
-  const goBack = () => (page === 'menu' ? onClose() : setPage('menu'));
+  const goBack = () => {
+    if (page === 'menu') onClose();
+    else if (page === 'qr') setPage('about');
+    else setPage('menu');
+  };
 
   const confirmClear = () =>
     Alert.alert(
@@ -204,6 +211,17 @@ export default function SettingsScreen({
           {page === 'about' && (
             <>
               <Header title={t('settings.about')} onBack={goBack} />
+              <View style={styles.aboutActions}>
+                <Pressable
+                  style={({ pressed }) => [styles.qrIconButton, pressed && styles.qrIconButtonPressed]}
+                  onPress={() => setPage('qr')}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('settings.showQrCode')}
+                  hitSlop={6}
+                >
+                  <Ionicons name="qr-code-outline" size={23} color="#2563EB" />
+                </Pressable>
+              </View>
               <View style={styles.aboutCenter}>
                 <Image source={require('../assets/logo_brera.png')} style={styles.logo} />
                 <Text style={styles.appName}>{t('app.title')}</Text>
@@ -214,6 +232,22 @@ export default function SettingsScreen({
                 <Pressable style={styles.supportBtn} onPress={() => Linking.openURL(SUPPORT_URL).catch(() => {})} accessibilityRole="link">
                   <Text style={styles.supportText}>ko-fi</Text>
                 </Pressable>
+              </View>
+            </>
+          )}
+
+          {page === 'qr' && (
+            <>
+              <Header title={t('settings.qrCode')} onBack={goBack} />
+              <View style={styles.qrContent}>
+                <View style={[styles.qrImageFrame, { width: qrImageSize, height: qrImageSize }]}>
+                  <Image
+                    source={require('../assets/brera-calendar-qrcode.png')}
+                    style={styles.qrImage}
+                    resizeMode="contain"
+                    accessibilityLabel={t('settings.qrCode')}
+                  />
+                </View>
               </View>
             </>
           )}
@@ -268,7 +302,22 @@ const styles = StyleSheet.create({
   supportNote: { color: '#6B7280', fontSize: 13, textAlign: 'center', marginHorizontal: 16, marginBottom: 2 },
   supportBtn: { alignSelf: 'center', paddingVertical: 14, paddingHorizontal: 24, marginBottom: 28 },
   supportText: { color: '#2563EB', fontSize: 16, fontWeight: '600', textDecorationLine: 'underline' },
+  aboutActions: { alignItems: 'flex-end', marginTop: -8, marginBottom: 2 },
+  qrIconButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  qrIconButtonPressed: { opacity: 0.78, transform: [{ scale: 0.97 }] },
+  qrContent: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  qrImageFrame: { alignItems: 'center', justifyContent: 'center' },
+  qrImage: { width: '100%', height: '100%', resizeMode: 'contain' },
 });
-
-
-

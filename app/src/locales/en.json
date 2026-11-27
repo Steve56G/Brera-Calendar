@@ -237,7 +237,9 @@
     "notificationsError": "Could not register notifications for this device",
     "notificationsRetry": "Try again",
     "version": "Version %{version}",
-    "supportNote": "The app is completely free and open source, but if you'd like to give me more than a pat on the back, you can buy me something at this link!"
+    "supportNote": "The app is completely free and open source, but if you'd like to give me more than a pat on the back, you can buy me something at this link!",
+    "showQrCode": "Show QR code",
+    "qrCode": "Brera QR code"
   },
   "semesters": {
     "PRIMO": "first",
