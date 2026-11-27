@@ -6,10 +6,10 @@ Si possono abilitare le notifiche per ricevere notifiche quando viene aggiornato
 ## Download
 
 ### Android
-1. Scarica `brera-calendar-X.Y.Z.apk` dalla pagina [Releases](https://github.com/Steve56G/Brera-Calendar/releases).
-2. Apri il file dal telefono. Se richiesto, consenti l'installazione da questa fonte (Impostazioni → App → Accesso speciale → Installa app sconosciute),
-   oppure clicca Altri dettagli → Installa Comunque
-3. Tocca **Installa** e poi **Apri**.
+1. Scarica `brera-calendar-vX.Y.Z.apk` dalla pagina [Releases](https://github.com/Steve56G/Brera-Calendar/releases);
+2. Apri il file dal telefono. Se richiesto, consenti l'installazione da questa fonte (Impostazioni → App → Accesso speciale → Installa app sconosciute);
+   oppure clicca Altri dettagli → Installa Comunque;
+3. Clicca **Installa** e poi **Apri**.
 
 ## Dati e privacy
 
